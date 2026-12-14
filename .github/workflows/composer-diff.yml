@@ -27,7 +27,7 @@ jobs:
         id: composer_diff # To reference the output in comment
         uses: IonBazan/composer-diff-action@v2.1
 
-      - uses: marocchino/sticky-pull-request-comment@v3
+      - uses: marocchino/sticky-pull-request-comment@v4
         # An empty diff result will break this action.
         if: ${{ github.event.pull_request.head.repo.fork == false && steps.composer_diff.outputs.composer_diff_exit_code != '0' && steps.composer_diff.outputs.composer_diff != '' }}
         with:
